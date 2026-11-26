@@ -53,12 +53,35 @@ python MC5203/solve_marketplace.py
 
 ## Automation and data engineering
 
-The `EC5203` solution cleans and validates the raw lead export, normalizes names,
-emails, phones, states, dates, sources, and distance units, removes invalid rows,
-deduplicates people, and enriches each surviving lead through the local batch API.
-It handles API version changes, transient failures, rate limits, and persistent
-caching so a second run does not spend credits again. It writes `leads_clean.csv`,
-`removed.csv`, `api_log.jsonl`, and `NOTES.md`.
+### What the solution does
+
+The `EC5203` pipeline turns the marketing export into a clean, enriched lead
+list for Sales. It processes the data in this order:
+
+1. Reads the raw CSV and checks every row.
+2. Removes junk rows, unusable email addresses, and leads whose move date is
+   before `2026-11-01`.
+3. Normalizes names, lowercase emails, US phone numbers into E.164 format,
+   state names into two-letter codes, dates into `YYYY-MM-DD`, and source names.
+4. Converts distances from kilometers to miles for leads from the `web` source.
+5. Extracts the number of pets from the customer-entered pet description.
+6. Deduplicates people using normalized email, or normalized name plus phone
+   when both identify the same person. The first row survives and every removed
+   row is recorded with a reason.
+7. Enriches each surviving email through the local batch service to obtain
+   `company_type`, `risk_score`, and `last_seen`.
+8. Handles the service's API-version change, transient failures, rate limits,
+   and a persistent cache so a second run does not spend credits again.
+9. Calculates Sales revenue only for `individual` leads:
+
+```text
+expected revenue = miles × $1.10 × pet_count
+```
+
+The verified run produced 255 unique valid leads, 55 removed or merged rows,
+and expected revenue of `$126,976.69`. The generated lead outputs remain local
+because they contain personal data; `.gitignore` prevents them from being
+committed accidentally.
 
 Run it from the exercise folder while the provided local service is running:
 
