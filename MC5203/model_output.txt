@@ -1,0 +1,13 @@
+cost_beta=[37.89274880743055, 0.5530589012538353, 41.36634248736422, 70.14420586293241]
+market_beta=[47.720247882781436, 0.6066268509448495, 47.33473030146558, 115.35754386838116]
+selected=10 expected_profit=594.41
+id=1021 bid=1813.32 cost=1683.13 pwin=0.704 expected_profit=91.71
+id=1051 bid=949.93 cost=850.68 pwin=0.644 expected_profit=63.88
+id=1026 bid=1319.55 cost=1210.26 pwin=0.565 expected_profit=61.73
+id=2005 bid=835.12 cost=731.66 pwin=0.565 expected_profit=58.44
+id=1009 bid=819.11 cost=716.18 pwin=0.557 expected_profit=57.30
+id=1029 bid=1207.89 cost=1112.26 pwin=0.598 expected_profit=57.16
+id=1007 bid=1153.54 cost=1063.04 pwin=0.603 expected_profit=54.54
+id=1038 bid=738.81 cost=645.38 pwin=0.570 expected_profit=53.23
+id=1032 bid=1061.81 cost=974.00 pwin=0.567 expected_profit=49.75
+id=1055 bid=1018.02 cost=935.39 pwin=0.565 expected_profit=46.67
