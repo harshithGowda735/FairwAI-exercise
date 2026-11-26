@@ -3,3 +3,13 @@ MC5203/history.csv
 MC5203/open_listings.csv
 MC5203/HOMEWORK.md
 MC5203/DATA_DICT.md
+
+# Private assignment inputs and local service files
+EC5203/leads_raw.csv
+EC5203/DATA_DICT.md
+EC5203/HOMEWORK.md
+EC5203/server.py
+EC5203/enrichment_cache.json
+EC5203/leads_clean.csv
+EC5203/removed.csv
+EC5203/api_log.jsonl

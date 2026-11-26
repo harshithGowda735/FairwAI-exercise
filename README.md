@@ -5,8 +5,9 @@ Solutions for the FairwAI Fellowship take-home exercises.
 ## Exercises
 
 - `MC5203` — Marketplace pricing and bidding
+- `EC5203` — Automation and data engineering
 
-Each exercise is kept in its own folder with its input data, solution code, generated output, and notes.
+Each exercise is kept in its own folder with its solution code, generated output, and notes. Private input files are kept locally and excluded from the repository.
 
 ## Marketplace
 
@@ -48,4 +49,19 @@ Run it from the repository root with:
 
 ```bash
 python MC5203/solve_marketplace.py
+```
+
+## Automation and data engineering
+
+The `EC5203` solution cleans and validates the raw lead export, normalizes names,
+emails, phones, states, dates, sources, and distance units, removes invalid rows,
+deduplicates people, and enriches each surviving lead through the local batch API.
+It handles API version changes, transient failures, rate limits, and persistent
+caching so a second run does not spend credits again. It writes `leads_clean.csv`,
+`removed.csv`, `api_log.jsonl`, and `NOTES.md`.
+
+Run it from the exercise folder while the provided local service is running:
+
+```bash
+python EC5203/pipeline.py
 ```
