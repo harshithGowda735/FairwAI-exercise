@@ -12,17 +12,37 @@ Each exercise is kept in its own folder with its input data, solution code, gene
 
 The `MC5203` solution estimates operating cost and competing prices from historical listings, evaluates candidate bids by expected profit, enforces the ten-job capacity limit, avoids duplicate-trip bids, and writes the final `bids.csv` file.
 
-### Solution approach
+### Analysis and solution
 
-1. Read the historical listings and the currently open listings.
-2. Use completed historical jobs to estimate our cost from distance, pet count, and urgency.
-3. Use visible historical competitor prices to estimate the likely market price.
-4. Test possible bid amounts and calculate the expected profit for each one.
-5. Keep only profitable opportunities and choose at most one bid for repeated trips.
-6. Select the ten highest-value jobs to respect the capacity limit.
-7. Write a bid for selected jobs and leave the remaining listings blank.
+We treated the 700 historical rows as two related datasets. The 91 jobs marked
+`won` have a known `our_cost`, so they were used to estimate our operating cost.
+The 609 rows with a known `winning_price` were used to estimate the market price.
+Distance, pet count, and urgency were used as the main explanatory variables.
 
-The result is a reproducible bidding plan for all 65 open listings: 10 bids, 55 skips, and an estimated expected profit of approximately $594.
+For both cost and market price, the code fits a small ordinary least-squares
+linear model. This keeps the relationship visible and avoids overfitting a
+small dataset. The cost estimate is based only on completed jobs. The market
+estimate is based only on rows where the lowest competing price is observable.
+
+The market model's historical residuals are then used as an empirical price
+distribution. For each open listing, the program tests 81 possible bids. For a
+candidate bid, it estimates the probability of winning by checking how often
+the historical market residual would place the competitor above that bid. It
+then calculates:
+
+```text
+expected profit = probability of winning × (bid − estimated cost)
+```
+
+The bid with the highest expected profit is retained for each listing. Listings
+with non-positive expected profit are skipped. Reposted trips are grouped by
+customer, route, distance, pet count, urgency, and pickup day; only the best
+opportunity in each group is kept to avoid the duplicate-trip penalty. Finally,
+the opportunities are sorted by expected profit and the top ten are selected,
+which satisfies the completion-capacity constraint.
+
+The result is a reproducible bidding plan for all 65 open listings: 10 bids, 55
+skips, and an estimated expected profit of approximately $594.
 
 Run it from the repository root with:
 
